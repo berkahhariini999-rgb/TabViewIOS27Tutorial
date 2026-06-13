@@ -9,13 +9,36 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab.init("Home", systemImage: "house") {
+                NavigationStack {
+                    List {
+                        
+                    }
+                    .navigationTitle("Home")
+                }
+            }
+            
+            Tab.init("New", systemImage: "square.grid.2x2") {
+                
+            }
+            
+            Tab.init("Radio", systemImage: "dot.radiowaves.left.and.right") {
+                
+            }
+            
+            Tab.init("Library", systemImage: "music.note.square.stack") {
+                
+            }
+            
+            
+            Tab.init(role: .search) {
+                
+            }
+            
         }
-        .padding()
+        .tabViewStyle(.sidebarAdaptable)
+        .defaultAdaptableTabBarPlacement(.sidebar)
     }
 }
 
